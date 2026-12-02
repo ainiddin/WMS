@@ -20,7 +20,7 @@ from app.schemas.people import (
 from app.schemas.accounts import AdminPaymentOut, PaymentsSummaryOut
 from app.schemas.team import InvitationCreate, InvitationCreated, InvitationOut
 from app.services import (audit_service, device_service, invitation_service, payment_gateway, payment_service,
-                          user_service)
+                          telegram_link_service, user_service)
 from app.services.timeutil import local_tz
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
@@ -160,6 +160,17 @@ def revoke_device(device_id: int, db: DB, admin: Admin, ip: ClientIP):
 
 
 # ---- Audit log ----
+@router.post("/users/{user_id}/telegram/unlink/", response_model=AdminUserOut)
+def unlink_telegram(user_id: int, db: DB, admin: Admin, ip: ClientIP):
+    """E.g. the person lost the phone with that Telegram: their codes go back to the shared channel."""
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
+    telegram_link_service.unlink(db, user, admin, ip)
+    db.commit()
+    return AdminUserOut.model_validate(user)
+
+
 @router.get("/payments/", response_model=PaymentsSummaryOut)
 def payments(db: DB, _: Admin):
     """Money received by card top-ups (read only; nobody can withdraw)."""

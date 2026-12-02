@@ -89,8 +89,12 @@ two_factor_codes_by_email = SlidingWindowLimiter(settings.TWO_FACTOR_MAX_CODES, 
 
 web_logins_by_email = SlidingWindowLimiter(settings.WEB_LOGIN_MAX_REQUESTS, settings.WEB_LOGIN_WINDOW_SECONDS)
 
+# Telegram linking: codes made per account, wrong codes sent from one chat.
+telegram_link_codes_by_user = SlidingWindowLimiter(settings.TG_LINK_CODES_MAX, settings.TG_LINK_WINDOW_SECONDS)
+telegram_wrong_codes_by_chat = SlidingWindowLimiter(settings.TG_LINK_WRONG_MAX, settings.TG_LINK_WINDOW_SECONDS)
+
 ALL_LIMITERS = (login_fails_by_email, login_fails_by_ip, signups_by_ip, codes_sent_by_ip, two_factor_codes_by_email,
-                web_logins_by_email)
+                web_logins_by_email, telegram_link_codes_by_user, telegram_wrong_codes_by_chat)
 
 
 def client_ip(request: Request) -> str:

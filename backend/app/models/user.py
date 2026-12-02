@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, func
+from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
@@ -37,6 +37,10 @@ class User(Base):
         DateTime(timezone=True), server_default=func.now(), default=lambda: utcnow_seconds(), nullable=False
     )
     created_at: Mapped[datetime] = created_at_column()
+    # Staff only: the person's own Telegram chat for sign in codes (linked after a full sign in). Not unique:
+    # one Telegram may serve several accounts; an account has at most one.
+    telegram_chat_id: Mapped[int | None] = mapped_column(BigInteger)
+    telegram_linked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     approved_by: Mapped["User | None"] = relationship(remote_side=[id])
     employee: Mapped["Employee | None"] = relationship(back_populates="user")  # noqa: F821

@@ -13,6 +13,7 @@ from app.core.config import settings
 from app.db.session import SessionLocal
 from app.models import Product
 from app.fakepay.router import router as fakepay_router
+from app.routers import telegram as telegram_router
 from app.routers import (account, admin, auth, catalog, customers, movements, orders, payments, performance,
                          reports, team, web_logins)
 from app.services import assignment_service, order_service
@@ -83,6 +84,7 @@ for module in (auth, web_logins, admin, team, catalog, customers, account, payme
                performance):
     app.include_router(module.router)
 app.include_router(fakepay_router)  # the demo gateway's own pages, outside /api
+app.include_router(telegram_router.router)  # staff Telegram linking + the bot webhook
 
 
 @app.get("/health", tags=["health"])

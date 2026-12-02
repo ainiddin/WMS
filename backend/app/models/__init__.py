@@ -7,6 +7,7 @@ from app.models.device import StaffDevice
 from app.models.invitation import Invitation
 from app.models.orders import Order, OrderItem, StockMovement
 from app.models.people import Customer, Employee
+from app.models.telegram_link import TelegramLinkCode
 from app.models.two_factor import TwoFactorChallenge
 from app.models.user import User
 from app.models.web_login import WebLoginRequest
@@ -34,6 +35,7 @@ __all__ = [
     "StaffDevice",
     "StockMovement",
     "Supplier",
+    "TelegramLinkCode",
     "TransactionType",
     "TwoFactorChallenge",
     "User",

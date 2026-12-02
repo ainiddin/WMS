@@ -105,14 +105,21 @@ def test_first_sign_in_on_a_phone_also_asks_the_telegram_code(client, tg):
     assert r.status_code == 200, r.text
 
 
-@pytest.mark.parametrize("missing", ["TG_BOT_TOKEN", "TG_OWNER_CHAT_ID"])
-def test_half_set_up_telegram_refuses_and_sends_nothing(client, tg, db, monkeypatch, missing):
-    monkeypatch.setattr(settings, missing, "")
+def test_an_owner_chat_without_a_bot_refuses_and_sends_nothing(client, tg, db, monkeypatch):
+    monkeypatch.setattr(settings, "TG_BOT_TOKEN", "")
     r = web_login(client)
     assert r.status_code == 503
     assert "Telegram is half set up" in r.json()["detail"]
     assert tg.sent == [] and OUTBOX == {}  # not even a fallback to email: the setup is broken, say so
     assert challenges(db) == 0
+
+
+def test_a_bot_without_an_owner_chat_serves_only_linked_staff_others_use_the_mailbox(client, tg, monkeypatch):
+    """A token alone is fine now: the bot is for staff who linked their own chat."""
+    monkeypatch.setattr(settings, "TG_OWNER_CHAT_ID", "")
+    r = web_login(client)
+    assert r.status_code == 200 and r.json()["sent_via"] == "email"
+    assert tg.sent == [] and list(OUTBOX) == ["ceo-office@keyfive.kz"]
 
 
 def test_without_telegram_the_code_still_goes_to_the_corporate_mailbox(client, monkeypatch):

@@ -55,8 +55,18 @@ def mask_email(email: str) -> str:
     return f"{local[:1]}***@{domain}"
 
 
-def channel() -> str:
-    """Telegram when both TG_* variables are set, else the corporate mailbox. 503 if neither can work."""
+def personal_chat(user: User | None) -> int | None:
+    """The person's own linked Telegram chat, if the bot can send there."""
+    if user is not None and user.telegram_chat_id is not None and telegram_service.bot_configured():
+        return user.telegram_chat_id
+    return None
+
+
+def channel(user: User | None = None) -> str:
+    """The person's own Telegram if linked; else the owner's Telegram when both TG_* variables are set, else the
+    corporate mailbox. 503 if none can work."""
+    if personal_chat(user) is not None:
+        return TELEGRAM
     if telegram_service.is_half_configured():
         log.error("Only one of TG_BOT_TOKEN / TG_OWNER_CHAT_ID is set: no Admin can sign in")
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -67,8 +77,11 @@ def channel() -> str:
     return EMAIL
 
 
-def sent_to() -> tuple[str, str]:
-    """(channel, what the screen shows): ("email", "c***@corp.kz") or ("telegram", "Telegram")."""
+def sent_to(user: User | None = None) -> tuple[str, str]:
+    """(channel, what the screen shows): ("email", "c***@corp.kz"), ("telegram", "your Telegram") when linked,
+    or ("telegram", "Telegram") for the owner's chat."""
+    if personal_chat(user) is not None:
+        return TELEGRAM, "your Telegram"
     via = channel()
     return via, ("Telegram" if via == TELEGRAM else mask_email(corporate_email()))
 
@@ -99,7 +112,10 @@ def _send_code(db: Session, challenge: TwoFactorChallenge, ip: str | None) -> No
             f"If nobody is signing in right now, someone knows the {who} password: "
             "change it and check the audit log.")
     try:
-        if channel() == TELEGRAM:
+        own_chat = personal_chat(user)
+        if own_chat is not None:
+            telegram_service.send_to_chat(own_chat, f"{subject}\n\n{text}")
+        elif channel() == TELEGRAM:
             telegram_service.send_to_owner(f"{subject}\n\n{text}")
         else:
             email_service.send_email(corporate_email(), subject, text)
@@ -120,7 +136,7 @@ def needs_challenge(user: User, device: StaffDevice | None) -> bool:
 def start(db: Session, user: User, ip: str | None, device: StaffDevice | None = None) -> tuple[str, TwoFactorChallenge]:
     """Password was right: open a challenge and mail the code. Returns (challenge token for the client, row).
     The caller commits."""
-    channel()  # fail before anything is created if 2FA cannot work
+    channel(user)  # fail before anything is created if 2FA cannot work
     # Parallel sign ins of one account run one after another (a double click must not send two codes).
     db.execute(select(User.id).where(User.id == user.id).with_for_update())
     now = utcnow()

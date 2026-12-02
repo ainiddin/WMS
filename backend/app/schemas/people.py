@@ -64,6 +64,7 @@ class AdminUserOut(ORMModel):
     created_at: datetime
     approved_at: datetime | None
     employee: EmployeeOut | None
+    telegram_linked_at: datetime | None = None
     # Brute-force timer (core/rate_limit.py): failed logins in the window and seconds until login is allowed again.
     login_failures: int = 0
     login_locked_seconds: int = 0

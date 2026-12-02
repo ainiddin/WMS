@@ -58,7 +58,7 @@ def _tokens(user: User, device_id: int | None = None, session_ends: datetime | N
 
 
 def _challenge_out(token: str, challenge) -> TwoFactorRequired:
-    sent_via, sent_to = two_factor_service.sent_to()
+    sent_via, sent_to = two_factor_service.sent_to(challenge.user)
     code_seconds, resend_seconds = two_factor_service.seconds_left(challenge)
     return TwoFactorRequired(
         challenge_token=token,

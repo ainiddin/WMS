@@ -60,6 +60,7 @@ class UserOut(ORMModel):
     customer_code: str | None = None
     # Admins only: the password must be changed before this moment (then only /me and /password work).
     password_expires_at: datetime | None = None
+    telegram_linked_at: datetime | None = None  # staff: own Telegram for sign in codes (the chat id is not shown)
 
     @classmethod
     def from_user(cls, user) -> "UserOut":

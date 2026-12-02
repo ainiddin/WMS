@@ -26,16 +26,26 @@ def is_configured() -> bool:
 
 
 def is_half_configured() -> bool:
-    """Only one of the two variables is set: almost certainly a mistake in the environment."""
-    return bool(settings.TG_BOT_TOKEN) != bool(settings.TG_OWNER_CHAT_ID)
+    """The owner's chat is set but there is no bot to send there: a mistake in the environment. (A token alone is
+    fine: the bot then serves only staff who linked their own chat.)"""
+    return bool(settings.TG_OWNER_CHAT_ID) and not settings.TG_BOT_TOKEN
+
+
+def bot_configured() -> bool:
+    """The bot can send to staff who linked their own chat (TG_BOT_TOKEN is enough for that)."""
+    return bool(settings.TG_BOT_TOKEN)
 
 
 def send_to_owner(text: str) -> None:
+    send_to_chat(settings.TG_OWNER_CHAT_ID, text)
+
+
+def send_to_chat(chat_id: int | str, text: str) -> None:
     """Plain text, no Markdown: names from the database must not break the formatting."""
     try:
         r = httpx.post(
             f"{API}/bot{settings.TG_BOT_TOKEN}/sendMessage",
-            json={"chat_id": settings.TG_OWNER_CHAT_ID, "text": text, "disable_web_page_preview": True},
+            json={"chat_id": chat_id, "text": text, "disable_web_page_preview": True},
             timeout=15,
         )
     except httpx.HTTPError as exc:  # timeouts, DNS, refused connections; str(exc) may contain the URL

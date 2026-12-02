@@ -38,6 +38,14 @@ class Settings(BaseSettings):
     # Token from BotFather. Only from the environment, never in code or logs.
     TG_BOT_TOKEN: str | None = None
     TG_OWNER_CHAT_ID: str | None = None
+    # Staff link their own Telegram (after a full sign in): the bot gets "/start <code>" and remembers the chat;
+    # from then on that person's sign in codes go to their own chat. The webhook checks TG_WEBHOOK_SECRET.
+    TG_BOT_USERNAME: str = "WMSSender_bot"
+    TG_WEBHOOK_SECRET: str | None = None
+    TG_LINK_CODE_MINUTES: int = 10              # a link code lives 10 minutes and works once
+    TG_LINK_CODES_MAX: int = 3                  # link codes per account per TG_LINK_WINDOW_SECONDS
+    TG_LINK_WRONG_MAX: int = 5                  # wrong codes from one chat per window, then the bot ignores it
+    TG_LINK_WINDOW_SECONDS: int = 15 * 60
     TWO_FACTOR_CODE_SECONDS: int = 6 * 60       # a code lives 6 minutes
     TWO_FACTOR_MAX_ATTEMPTS: int = 5            # wrong codes before a new code is sent automatically
     TWO_FACTOR_RESEND_SECONDS: int = 60         # the "Send again" button: once a minute
