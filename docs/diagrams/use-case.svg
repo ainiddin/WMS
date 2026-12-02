@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="960" viewBox="0 0 1180 960" font-family="Segoe UI, Arial" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="230" y="40" width="720" height="900" rx="10" fill="#F7F9FC" stroke="#1F3864" stroke-width="2"/>
+<text x="590" y="70" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3864">KeyFive WMS</text>
+<line x1="1115" y1="432" x2="1115" y2="266" stroke="#222" stroke-width="1.5"/><polygon points="1115,254 1108,268 1122,268" fill="white" stroke="#222" stroke-width="1.5"/>
+<line x1="1115" y1="751" x2="1115" y2="554" stroke="#222" stroke-width="1.5"/><polygon points="1115,542 1108,556 1122,556" fill="white" stroke="#222" stroke-width="1.5"/>
+<line x1="130" y1="456" x2="260" y2="200" stroke="#555"/>
+<line x1="130" y1="456" x2="260" y2="305" stroke="#555"/>
+<line x1="130" y1="456" x2="260" y2="410" stroke="#555"/>
+<line x1="130" y1="456" x2="260" y2="515" stroke="#555"/>
+<line x1="130" y1="456" x2="260" y2="620" stroke="#555"/>
+<line x1="130" y1="456" x2="260" y2="725" stroke="#555"/>
+<line x1="1050" y1="182" x2="920" y2="120" stroke="#555"/>
+<line x1="1050" y1="182" x2="920" y2="182" stroke="#555"/>
+<line x1="1050" y1="182" x2="920" y2="244" stroke="#555"/>
+<line x1="1050" y1="470" x2="920" y2="346" stroke="#555"/>
+<line x1="1050" y1="470" x2="920" y2="408" stroke="#555"/>
+<line x1="1050" y1="470" x2="920" y2="470" stroke="#555"/>
+<line x1="1050" y1="470" x2="920" y2="532" stroke="#555"/>
+<line x1="1050" y1="470" x2="920" y2="594" stroke="#555"/>
+<line x1="1050" y1="789" x2="920" y2="696" stroke="#555"/>
+<line x1="1050" y1="789" x2="920" y2="758" stroke="#555"/>
+<line x1="1050" y1="789" x2="920" y2="820" stroke="#555"/>
+<line x1="1050" y1="789" x2="920" y2="882" stroke="#555"/>
+<ellipse cx="410" cy="200" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="410" y="205" text-anchor="middle">Sign up (email code)</text>
+<ellipse cx="410" cy="305" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="410" y="310" text-anchor="middle">Browse and search catalog</text>
+<ellipse cx="410" cy="410" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="410" y="415" text-anchor="middle">Switch language EN/RU/KK</text>
+<ellipse cx="410" cy="515" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="410" y="520" text-anchor="middle">Place order, pay from balance</text>
+<ellipse cx="410" cy="620" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="410" y="625" text-anchor="middle">Top up balance by card</text>
+<ellipse cx="410" cy="725" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="410" y="730" text-anchor="middle">Track or cancel my orders</text>
+<g stroke="#222" stroke-width="2" fill="none"><circle cx="110" cy="432" r="12"/><line x1="110" y1="444" x2="110" y2="476"/><line x1="92" y1="456" x2="128" y2="456"/><line x1="110" y1="476" x2="96" y2="500"/><line x1="110" y1="476" x2="124" y2="500"/></g><text x="110" y="520" text-anchor="middle" font-weight="bold">Customer</text>
+<ellipse cx="770" cy="120" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="125" text-anchor="middle">Scan barcodes and ship order</text>
+<ellipse cx="770" cy="182" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="187" text-anchor="middle">Stock IN by barcode</text>
+<ellipse cx="770" cy="244" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="249" text-anchor="middle">See my points / leaderboard</text>
+<g stroke="#222" stroke-width="2" fill="none"><circle cx="1070" cy="158" r="12"/><line x1="1070" y1="170" x2="1070" y2="202"/><line x1="1052" y1="182" x2="1088" y2="182"/><line x1="1070" y1="202" x2="1056" y2="226"/><line x1="1070" y1="202" x2="1084" y2="226"/></g><text x="1070" y="246" text-anchor="middle" font-weight="bold">Worker</text>
+<ellipse cx="770" cy="346" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="351" text-anchor="middle">Approve / reject orders</text>
+<ellipse cx="770" cy="408" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="413" text-anchor="middle">Invite staff by one-time link</text>
+<ellipse cx="770" cy="470" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="475" text-anchor="middle">Manage products, suppliers</text>
+<ellipse cx="770" cy="532" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="537" text-anchor="middle">Restock list and reports (Excel/PDF)</text>
+<ellipse cx="770" cy="594" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="599" text-anchor="middle">Approve my team&#x27;s phones</text>
+<g stroke="#222" stroke-width="2" fill="none"><circle cx="1070" cy="446" r="12"/><line x1="1070" y1="458" x2="1070" y2="490"/><line x1="1052" y1="470" x2="1088" y2="470"/><line x1="1070" y1="490" x2="1056" y2="514"/><line x1="1070" y1="490" x2="1084" y2="514"/></g><text x="1070" y="534" text-anchor="middle" font-weight="bold">Manager</text>
+<ellipse cx="770" cy="696" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="701" text-anchor="middle">Manage users (role, block)</text>
+<ellipse cx="770" cy="758" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="763" text-anchor="middle">Approve staff phones</text>
+<ellipse cx="770" cy="820" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="825" text-anchor="middle">Read audit log</text>
+<ellipse cx="770" cy="882" rx="150" ry="26" fill="white" stroke="#1F3864" stroke-width="1.5"/><text x="770" y="887" text-anchor="middle">Read payments</text>
+<g stroke="#222" stroke-width="2" fill="none"><circle cx="1070" cy="765" r="12"/><line x1="1070" y1="777" x2="1070" y2="809"/><line x1="1052" y1="789" x2="1088" y2="789"/><line x1="1070" y1="809" x2="1056" y2="833"/><line x1="1070" y1="809" x2="1084" y2="833"/></g><text x="1070" y="853" text-anchor="middle" font-weight="bold">Admin</text>
+<text x="1100" y="950" text-anchor="end" font-size="11" fill="#666">Manager can do everything a Worker can; Admin everything a Manager can (triangle = inherits).</text>
+</svg>

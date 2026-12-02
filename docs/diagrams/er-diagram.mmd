@@ -1,0 +1,138 @@
+erDiagram
+  users ||--o| employees : "is staff"
+  users ||--o| customers : "is customer"
+  users ||--o{ staff_devices : "owns phone"
+  users ||--o{ invitations : "invites"
+  users ||--o{ audit_log : "acts"
+  employees ||--o{ employees : "manages (team)"
+  employees ||--o{ invitations : "team of"
+  categories ||--o{ products : "groups"
+  suppliers ||--o{ products : "supplies"
+  customers ||--o{ orders : "places"
+  employees ||--o{ orders : "approves / is assigned / ships"
+  orders ||--|{ order_items : "contains"
+  products ||--o{ order_items : "is ordered"
+  products ||--o{ stock_movements : "moves"
+  employees ||--o{ stock_movements : "records"
+  orders ||--o{ stock_movements : "OUT for"
+  customers ||--|| accounts : "has balance"
+  accounts ||--o{ payments : "card top-ups"
+  accounts ||--o{ account_transactions : "ledger"
+  orders ||--o{ account_transactions : "paid / refunded"
+  payments ||--o| account_transactions : "credited once"
+
+  users {
+    int id PK
+    string email UK
+    string password_hash
+    string full_name
+    string role
+    string status
+    int approved_by_id FK
+  }
+  employees {
+    int id PK
+    string code UK
+    int user_id FK
+    string role
+    int manager_id FK
+    bool is_active
+  }
+  customers {
+    int id PK
+    string code UK
+    int user_id FK
+    string full_name
+    string address
+  }
+  categories {
+    int id PK
+    string code UK
+    string name UK
+  }
+  suppliers {
+    int id PK
+    string code UK
+    string supplier_name UK
+    string phone
+  }
+  products {
+    int id PK
+    string code UK
+    string product_name
+    int category_id FK
+    int supplier_id FK
+    decimal unit_price
+    int quantity
+    int min_quantity
+    string barcode UK
+  }
+  orders {
+    int id PK
+    string code UK
+    int customer_id FK
+    string status
+    decimal total_amount
+    int approved_by_id FK
+    int assigned_to_id FK
+    int shipped_by_id FK
+  }
+  order_items {
+    int id PK
+    int order_id FK
+    int product_id FK
+    int quantity
+    decimal unit_price
+  }
+  stock_movements {
+    int id PK
+    string code UK
+    int product_id FK
+    int employee_id FK
+    int customer_id FK
+    int order_id FK
+    string movement_type
+    int quantity
+  }
+  accounts {
+    int id PK
+    string code UK
+    int customer_id FK
+    decimal balance
+  }
+  payments {
+    int id PK
+    string code UK
+    int account_id FK
+    decimal amount
+    string status
+  }
+  account_transactions {
+    int id PK
+    int account_id FK
+    int order_id FK
+    int payment_id FK
+    string tx_type
+    decimal amount
+    decimal balance_after
+  }
+  staff_devices {
+    int id PK
+    int user_id FK
+    string secret_hash
+    string status
+  }
+  invitations {
+    int id PK
+    string token_hash UK
+    string role
+    int team_manager_id FK
+    int invited_by_id FK
+  }
+  audit_log {
+    int id PK
+    string action
+    int actor_id FK
+    int target_user_id FK
+    string ip
+  }

@@ -1,0 +1,13 @@
+flowchart LR
+  C["Customer<br/>web browser"] -->|HTTPS| W
+  S["Worker / Manager / Admin<br/>KeyFive Staff Android app<br/>Kotlin + Jetpack Compose"] -->|"HTTPS + JWT<br/>+ approved phone secret"| API
+  A["Admin / Manager<br/>web browser"] -->|HTTPS| W
+  subgraph R["Render (Docker web service, Frankfurt)"]
+    W["React 19 + TypeScript + MUI<br/>shop, /admin, /manage<br/>(built by Vite, served as static files)"] -->|"REST /api + JWT"| API
+    API["FastAPI backend<br/>routers → services<br/>SQLAlchemy 2 + Alembic"]
+  end
+  API -->|SQL| DB[("PostgreSQL<br/>19 tables, CHECK / FK RESTRICT,<br/>append-only triggers")]
+  API -->|"HTTP API"| E["Brevo<br/>sign-up code emails"]
+  API -->|"Bot API"| T["Telegram<br/>Admin / Manager sign-in codes"]
+  P["CardPay Fake<br/>pretend card gateway page<br/>(app/fakepay, no real money)"] -->|"signed webhook<br/>HMAC-SHA256"| API
+  C -.->|"types card only here"| P
