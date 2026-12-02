@@ -7,11 +7,14 @@ This file is the source for section 7 of the group report and section 5 of the i
 
 | AI tool | Where | Used for |
 |---|---|---|
-| **Claude Code** (Anthropic, Claude Opus models) in the terminal | Ainiddin's laptop (most joint team sessions); Aibar's own sessions | Writing and changing code in `backend/`, `frontend/`, `mobile/`, Alembic migrations, tests, README, diagrams in `docs/diagrams/`, report drafts |
+| **Claude Code** (Anthropic, Claude Opus models) in the terminal | Used only by the two developers: Ainiddin (`ainiddin`) and Aibar (`a-naimankhan`) | Writing and changing code in `backend/`, `frontend/`, `mobile/`, Alembic migrations, tests, README, diagrams in `docs/diagrams/`, report drafts |
 
 Commits written with Claude end with the line `Co-Authored-By: Claude …`, so `git log` shows which work was AI-assisted.
-Most joint sessions ran on one laptop, so many commits are authored by the `ainiddin` account even when the whole
-team worked on them; Aibar (`a-naimankhan`) also worked with Claude Code and committed from his own account.
+
+**Who did what.** Ainiddin and Aibar wrote the code with Claude Code. Diana (team lead), Ayaulym (documents, UI/UX)
+and Alua (testing, requirements) did not write code: they set requirements in the team chat and on calls — for
+example the payment gateway (Diana), Stock IN in the Manager panel and invitation links (Ayaulym), the EAN-13
+checksum, scanning every unit and typing barcodes by hand (Alua) — and then checked that the result does what was asked.
 
 ## How we worked with it
 
