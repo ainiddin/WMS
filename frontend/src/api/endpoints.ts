@@ -2,6 +2,8 @@ import { api } from "./client";
 import type {
   Account,
   Payment,
+  TelegramLinkCode,
+  TelegramStatus,
   PaymentsSummary,
   TopUpStarted,
   AdminUser,
@@ -167,6 +169,7 @@ export const adminApi = {
   revokeDevice: (id: number) => post<StaffDevice>(`/admin/devices/${id}/revoke/`),
   audit: (filters: AuditFilters = {}) => get<AuditRow[]>("/admin/audit/", filters),
   payments: () => get<PaymentsSummary>("/admin/payments/"),
+  unlinkTelegram: (id: number) => post<AdminUser>(`/admin/users/${id}/telegram/unlink/`),
   invitations: (status?: InvitationStatus) =>
     get<Invitation[]>("/admin/invitations/", status ? { status } : {}),
   revokeInvitation: (id: number) => post<Invitation>(`/admin/invitations/${id}/revoke/`),
@@ -184,4 +187,11 @@ export const performanceApi = {
   all: (period: Period) => get<AllPerformance>("/performance/all/", { period }),
   team: (managerId: number, period: Period) =>
     get<TeamPerformance>(`/performance/team/${managerId}/`, { period }),
+};
+
+/** Staff (Admin, Manager): my own Telegram for sign in codes. */
+export const telegramApi = {
+  status: () => get<TelegramStatus>("/me/telegram/"),
+  newCode: () => post<TelegramLinkCode>("/me/telegram/link-code/"),
+  disconnect: () => api.delete<TelegramStatus>("/me/telegram/").then((r) => r.data),
 };

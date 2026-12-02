@@ -1,6 +1,7 @@
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined'
 import ForwardToInboxOutlinedIcon from '@mui/icons-material/ForwardToInboxOutlined'
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined'
+import TelegramIcon from '@mui/icons-material/Telegram'
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
 import MoveToInboxOutlinedIcon from '@mui/icons-material/MoveToInboxOutlined'
 import LogoutIcon from '@mui/icons-material/Logout'
@@ -57,6 +58,7 @@ export const ADMIN_NAV: NavItem[] = [
   { to: '/admin/performance', label: 'Performance', icon: <EmojiEventsOutlinedIcon /> },
   { to: '/admin/payments', label: 'Payments', icon: <PaymentsOutlinedIcon /> },
   { to: '/admin/audit', label: 'Audit log', icon: <ReceiptLongOutlinedIcon /> },
+  { to: '/admin/telegram', label: 'Telegram', icon: <TelegramIcon /> },
   { to: '/admin/password', label: 'Change password', icon: <KeyOutlinedIcon /> },
 ]
 
@@ -75,6 +77,7 @@ export const MANAGER_NAV: NavItem[] = [
   { to: '/manage/team', label: 'My team', icon: <GroupsOutlinedIcon /> },
   { to: '/manage/invitations', label: 'Invitations', icon: <ForwardToInboxOutlinedIcon /> },
   { to: '/manage/performance', label: 'Team performance', icon: <EmojiEventsOutlinedIcon /> },
+  { to: '/manage/telegram', label: 'Telegram', icon: <TelegramIcon /> },
   { to: '/manage/password', label: 'Change password', icon: <KeyOutlinedIcon /> },
 ]
 

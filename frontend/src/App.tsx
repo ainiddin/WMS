@@ -25,6 +25,7 @@ const AuditPage = lazy(() => import("@/pages/admin/AuditPage").then((m) => ({ de
 const PaymentsPage = lazy(() => import("@/pages/admin/PaymentsPage").then((m) => ({ default: m.PaymentsPage })));
 const DevicesPage = lazy(() => import("@/pages/admin/DevicesPage").then((m) => ({ default: m.DevicesPage })));
 const PasswordPage = lazy(() => import("@/pages/admin/PasswordPage").then((m) => ({ default: m.PasswordPage })));
+const TelegramPage = lazy(() => import("@/pages/admin/TelegramPage").then((m) => ({ default: m.TelegramPage })));
 const AdminPerformancePage = lazy(() =>
   import("@/pages/admin/PerformancePages").then((m) => ({ default: m.AdminPerformancePage })),
 );
@@ -93,6 +94,7 @@ export default function App() {
         <Route path="teams/:managerId" element={admin(<TeamPerformancePage />)} />
         <Route path="payments" element={admin(<PaymentsPage />)} />
         <Route path="audit" element={admin(<AuditPage />)} />
+        <Route path="telegram" element={admin(<TelegramPage />)} />
         <Route path="password" element={admin(<PasswordPage />)} />
       </Route>
 
@@ -118,6 +120,7 @@ export default function App() {
         <Route path="team" element={admin(<TeamPage />)} />
         <Route path="invitations" element={admin(<ManagerInvitationsPage />)} />
         <Route path="performance" element={admin(<TeamPerformancePage />)} />
+        <Route path="telegram" element={admin(<TelegramPage />)} />
         <Route path="password" element={admin(<PasswordPage />)} />
       </Route>
 

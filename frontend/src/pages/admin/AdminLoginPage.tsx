@@ -232,7 +232,7 @@ export function StaffLoginPage() {
             <Typography variant="body2" color="text.secondary">
               {challenge
                 ? challenge.sent_via === 'telegram'
-                  ? 'We sent a 6-digit code to Telegram.'
+                  ? `We sent a 6-digit code to ${challenge.sent_to === 'your Telegram' ? 'your Telegram' : 'Telegram'}.`
                   : `We sent a 6-digit code to the corporate mailbox ${challenge.sent_to}.`
                 : phone
                   ? 'Open KeyFive Staff on your work phone and tap this number:'

@@ -25,6 +25,9 @@ export const ACTION_LABEL: Record<AuditAction, string> = {
   INVITE_REVOKED: 'Invitation revoked',
   INVITE_ACCEPTED: 'Joined by invitation',
   INVITE_CODE_FAILED: 'Wrong invitation code',
+  TELEGRAM_LINK_CODE: 'Telegram link code made',
+  TELEGRAM_LINKED: 'Telegram connected',
+  TELEGRAM_UNLINKED: 'Telegram disconnected',
 }
 
 const DANGER: AuditAction[] = ['TWO_FACTOR_FAILED', 'INVITE_CODE_FAILED', 'USER_BLOCKED', 'DEVICE_REVOKED']

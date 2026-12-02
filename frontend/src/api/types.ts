@@ -22,6 +22,7 @@ export interface User {
   customer_code: string | null;
   /** Admins only: change the password before this moment. */
   password_expires_at: string | null;
+  telegram_linked_at?: string | null;
 }
 
 export interface TokenPair {
@@ -230,6 +231,7 @@ export interface AdminUser {
   employee: Employee | null;
   login_failures: number;
   login_locked_seconds: number;
+  telegram_linked_at?: string | null;
 }
 
 export type DeviceStatus = "PENDING" | "APPROVED" | "REVOKED";
@@ -266,7 +268,24 @@ export type AuditAction =
   | "INVITE_RESENT"
   | "INVITE_REVOKED"
   | "INVITE_ACCEPTED"
-  | "INVITE_CODE_FAILED";
+  | "INVITE_CODE_FAILED"
+  | "TELEGRAM_LINK_CODE"
+  | "TELEGRAM_LINKED"
+  | "TELEGRAM_UNLINKED";
+
+/** Staff: is my own Telegram connected (for sign in codes)? */
+export interface TelegramStatus {
+  linked: boolean;
+  linked_at: string | null;
+  bot_username: string;
+}
+
+/** Shown once: the code and the bot link that sends it (t.me/<bot>?start=<code>). */
+export interface TelegramLinkCode {
+  code: string;
+  link: string;
+  expires_at: string;
+}
 
 export interface AuditRow {
   id: number;

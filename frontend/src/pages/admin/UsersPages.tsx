@@ -5,6 +5,7 @@ import LockOpenIcon from '@mui/icons-material/LockOpen'
 import LockResetIcon from '@mui/icons-material/LockReset'
 import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined'
 import SearchIcon from '@mui/icons-material/Search'
+import TelegramIcon from '@mui/icons-material/Telegram'
 import {
   Alert,
   Button,
@@ -258,6 +259,19 @@ export function UsersPage() {
     }
   }
 
+  const unlinkTelegram = async (u: AdminUser) => {
+    setBusy(true)
+    try {
+      await adminApi.unlinkTelegram(u.id)
+      notify.success(`Telegram of ${u.full_name} disconnected: codes go to the shared channel`)
+      refresh()
+    } catch (e) {
+      notify.error(e)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const toggleBlock = async () => {
     if (!blocking) return
     setBusy(true)
@@ -357,6 +371,13 @@ export function UsersPage() {
                             <Tooltip title="Clear timer: let this account sign in now">
                               <IconButton size="small" color="warning" onClick={() => clearTimer(u)} aria-label="Clear timer" disabled={busy}>
                                 <LockResetIcon fontSize="small" />
+                              </IconButton>
+                            </Tooltip>
+                          )}
+                          {u.telegram_linked_at && (
+                            <Tooltip title="Disconnect Telegram (e.g. the phone was lost)">
+                              <IconButton size="small" color="info" onClick={() => unlinkTelegram(u)} aria-label="Disconnect Telegram" disabled={busy}>
+                                <TelegramIcon fontSize="small" />
                               </IconButton>
                             </Tooltip>
                           )}
