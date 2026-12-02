@@ -3,6 +3,7 @@ import { Alert, Box, Button, Card, CardContent, Stack, Typography } from '@mui/m
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { errorMessage } from '@/api/client'
+import { t } from '@/i18n'
 import { telegramApi } from '@/api/endpoints'
 import type { TelegramLinkCode } from '@/api/types'
 import { ConfirmDialog, PageHeader, QueryState } from '@/components/common'
@@ -37,7 +38,7 @@ export function TelegramPage() {
   useEffect(() => {
     if (linked && pending) {
       setPending(null)
-      notify.success('Telegram connected')
+      notify.success(t('Telegram connected'))
     }
   }, [linked, pending, notify])
 
@@ -59,7 +60,7 @@ export function TelegramPage() {
     setBusy(true)
     try {
       await telegramApi.disconnect()
-      notify.success('Telegram disconnected')
+      notify.success(t('Telegram disconnected'))
       setConfirmOff(false)
       queryClient.invalidateQueries({ queryKey: ['me', 'telegram'] })
     } catch (e) {
@@ -72,8 +73,8 @@ export function TelegramPage() {
   return (
     <>
       <PageHeader
-        title="Telegram"
-        subtitle="Connect your own Telegram: your sign in codes will come there instead of the shared channel."
+        title={t('Telegram')}
+        subtitle={t('Connect your own Telegram: your sign in codes will come there instead of the shared channel.')}
       />
       <QueryState isLoading={status.isLoading} error={status.error}>
         {status.data && (
@@ -83,36 +84,40 @@ export function TelegramPage() {
                 {linked ? (
                   <>
                     <Alert severity="success" icon={<TelegramIcon />}>
-                      Connected{status.data.linked_at ? ` since ${formatDateTime(status.data.linked_at)}` : ''}. Your
-                      sign in codes come to your Telegram (@{status.data.bot_username}).
+                      {status.data.linked_at
+                        ? t('Connected since {0}. Your sign in codes come to your Telegram (@{1}).',
+                            formatDateTime(status.data.linked_at), status.data.bot_username)
+                        : t('Connected. Your sign in codes come to your Telegram (@{0}).', status.data.bot_username)}
                     </Alert>
                     <Button color="error" disabled={busy} onClick={() => setConfirmOff(true)} sx={{ alignSelf: 'flex-start' }}>
-                      Disconnect Telegram
+                      {t('Disconnect Telegram')}
                     </Button>
                   </>
                 ) : (
                   <>
                     <Typography>
-                      Press the button: Telegram opens the bot <b>@{status.data.bot_username}</b>. Press <b>Start</b>{' '}
-                      there and this page shows "Connected".
+                      {t('Press the button: Telegram opens the bot @{0}. Press Start there and this page shows "Connected".',
+                        status.data.bot_username)}
                     </Typography>
                     {error && <Alert severity="error">{error}</Alert>}
                     <Button variant="contained" startIcon={<TelegramIcon />} disabled={busy} onClick={connect} sx={{ alignSelf: 'flex-start' }}>
-                      Connect Telegram
+                      {t('Connect Telegram')}
                     </Button>
                     {pending && (
                       <Alert severity="info" icon={false}>
                         <Stack spacing={1}>
                           <Typography>
-                            Waiting for the bot… If Telegram did not open,{' '}
-                            <a href={pending.link} target="_blank" rel="noopener noreferrer">open @{status.data.bot_username}</a>{' '}
-                            or send it this message:
+                            {t('Waiting for the bot… If Telegram did not open, send this message to @{0}:',
+                              status.data.bot_username)}{' '}
+                            <a href={pending.link} target="_blank" rel="noopener noreferrer">
+                              {t('Open @{0}', status.data.bot_username)}
+                            </a>
                           </Typography>
                           <Box component="code" sx={{ fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>
                             /link {pending.code}
                           </Box>
                           <Typography variant="body2" color="text.secondary">
-                            The code works once, until {formatDateTime(pending.expires_at)}.
+                            {t('The code works once, until {0}.', formatDateTime(pending.expires_at))}
                           </Typography>
                         </Stack>
                       </Alert>
@@ -126,9 +131,9 @@ export function TelegramPage() {
       </QueryState>
       <ConfirmDialog
         open={confirmOff}
-        title="Disconnect Telegram?"
-        text="Your sign in codes will go to the shared channel again. You can connect it later."
-        confirmLabel="Disconnect"
+        title={t('Disconnect Telegram?')}
+        text={t('Your sign in codes will go to the shared channel again. You can connect it later.')}
+        confirmLabel={t('Disconnect')}
         color="error"
         loading={busy}
         onConfirm={disconnect}
