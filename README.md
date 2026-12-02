@@ -233,6 +233,18 @@ backend/app/
     `balance_after` and the balance; a direct `UPDATE accounts SET balance` is refused); a TOPUP needs a SUCCEEDED
     payment of the same account and amount, credited once; a REFUND needs the payment of that order; a finished
     payment never changes and no payment is deleted. (The database owner can still disable triggers.)
+17. Staff link their own Telegram (`/api/me/telegram/`, panels → **Telegram**): only an Admin or a Manager, and only
+    after a full sign in (so a stolen password cannot point the codes to a stranger's chat). **Connect Telegram**
+    makes a one-time code (8 characters, 10 min, only its SHA-256 stored) and opens
+    `https://t.me/WMSSender_bot?start=<code>`; Telegram sends `/start <code>` to the bot (`/link <code>` or the
+    bare code also work), and the chat that sent it is linked. From then on that person's sign in codes go only to
+    their own chat; others keep the shared channel. An account has one Telegram (disconnect to change it), one
+    Telegram may serve several accounts; group chats are ignored; at most 3 codes per account and 5 wrong codes per
+    chat in 15 min. The person or an Admin (Users → Telegram icon) disconnects it; every step is in the audit log.
+    The bot gets messages by webhook (`/api/telegram/webhook/`, header `X-Telegram-Bot-Api-Secret-Token` =
+    `TG_WEBHOOK_SECRET`); locally Telegram cannot reach localhost, so `python -m app.telegram_bot poll` reads
+    them instead. Production, once: `python -m app.telegram_bot set-webhook https://<host>`. Tests:
+    `tests/test_telegram_link.py` (24) with a fake Telegram.
 
 Codes like `P001`, `O0001`, `M0001` are PostgreSQL generated columns built from the integer id, so they never collide.
 

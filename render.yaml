@@ -32,6 +32,9 @@ services:
         sync: false
       - key: TG_OWNER_CHAT_ID
         sync: false
+      # Checks that the bot's webhook calls come from Telegram; the same value is used once by set-webhook
+      - key: TG_WEBHOOK_SECRET
+        sync: false
       # Signs CardPay Fake payment links and webhooks; without it top-ups are off
       - key: FAKEPAY_SECRET
         generateValue: true

@@ -47,6 +47,10 @@ uvicorn app.main:app --reload --port 8000
   page (`app/fakepay/`, CardPay Fake). Money moves only by inserting into `account_transactions`
   (`account_service._record`); PostgreSQL triggers refuse any other change of a balance. Credit a top-up only
   from the gateway's signed webhook (`payment_service.handle_webhook`), never from the browser's return.
+- **Telegram linking** (`telegram_link_service`): a link code is made only for a fully signed-in Admin/Manager —
+  never on the sign in page (a stolen password must not be able to redirect the codes). The webhook
+  (`routers/telegram.py`) always checks `TG_WEBHOOK_SECRET`; `handle_update` is shared by the webhook and
+  `python -m app.telegram_bot poll`. Tests fake Telegram by replacing `telegram_service.httpx.post`.
 - **CardPay Fake** imports nothing from the shop; the shop talks to it only through
   `services/payment_gateway.py` (a real gateway = a new adapter there). Tests deliver its webhooks in-process
   (`fakepay_webhooks` fixture); `api.top_up(headers, amount)` goes the whole way.
